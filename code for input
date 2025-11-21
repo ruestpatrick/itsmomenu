@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTMO - Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FAFAFA;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 40px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            font-weight: 300;
+            letter-spacing: 16px;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 11px;
+            letter-spacing: 5px;
+            color: #6B6B6B;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .accent-line {
+            width: 100px;
+            height: 1px;
+            background: #C4A962;
+            margin: 20px auto;
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 300;
+            color: #6B6B6B;
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        /* Menu Content */
+        .menu-content {
+            padding: 60px 80px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-align: center;
+            text-transform: uppercase;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .section-accent {
+            width: 60px;
+            height: 1px;
+            background: #C4A962;
+            margin: 0 auto 40px;
+        }
+
+        .dish {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .dish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .dish-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #1a1a1a;
+        }
+
+        .dish-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: #1a1a1a;
+        }
+
+        .dish-description {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #6B6B6B;
+            padding-right: 60px;
+        }
+
+        /* Special Section */
+        .tasting-menu {
+            background: #FAFAFA;
+            padding: 40px;
+            text-align: center;
+            margin: 60px 0;
+            border-top: 1px solid #C4A962;
+            border-bottom: 1px solid #C4A962;
+        }
+
+        .tasting-menu-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .tasting-menu-subtitle {
+            font-size: 12px;
+            color: #6B6B6B;
+            margin-bottom: 15px;
+        }
+
+        .tasting-menu-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 400;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .tasting-menu-note {
+            font-size: 11px;
+            color: #AAAAAA;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            background: #FAFAFA;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .beverage-note {
+            font-size: 11px;
+            color: #6B6B6B;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .footer-info {
+            font-size: 9px;
+            color: #AAAAAA;
+            line-height: 1.8;
+        }
+
+        /* Bridge Icon */
+        .bridge-icon {
+            width: 60px;
+            height: 30px;
+            margin: 0 auto;
+        }
+
+        .bridge-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .menu-container {
+                box-shadow: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-content {
+                padding: 40px 30px;
+            }
+
+            .logo {
+                font-size: 48px;
+                letter-spacing: 10px;
+            }
+
+            .dish-description {
+                padding-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">ISTMO</div>
+            <div class="tagline">Panamanian Cuisine</div>
+            <div class="accent-line"></div>
+            <div class="subtitle">Where Two Worlds Meet</div>
+            
+            <div class="bridge-icon">
+                <svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 10 50 Q 60 20, 110 50" 
+                          fill="none" 
+                          stroke="#C4A962" 
+                          stroke-width="2" 
+                          stroke-linecap="round"/>
+                    <circle cx="60" cy="30" r="2.5" fill="#C4A962"/>
+                    <path d="M 0 20 Q 20 30, 40 20" fill="none" stroke="#2C5F6F" stroke-width="1.5" opacity="0.4"/>
+                    <path d="M 80 20 Q 100 30, 120 20" fill="none" stroke="#2C5F6F" stroke-width="1.5" opacity="0.4"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Menu Content -->
+        <div class="menu-content">
+            
+            <!-- Signature Tasting Plates -->
+            <div class="section">
+                <h2 class="section-title">Signature Tasting Plates</h2>
+                <div class="section-accent"></div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Corvina Crudo</span>
+                        <span class="dish-price">28</span>
+                    </div>
+                    <div class="dish-description">
+                        Pacific sea bass, ají chombo aguachile, compressed pineapple, micro cilantro, squid ink tuile
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Carimañola Modernista</span>
+                        <span class="dish-price">32</span>
+                    </div>
+                    <div class="dish-description">
+                        48-hour braised oxtail, whipped yuca espuma, charred scallion oil, osetra caviar
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Tataki de Atún</span>
+                        <span class="dish-price">30</span>
+                    </div>
+                    <div class="dish-description">
+                        Yellowfin tuna, tamarindo negro glaze, avocado mousse, crispy garlic, edible flowers
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Langosta del Caribe</span>
+                        <span class="dish-price">42</span>
+                    </div>
+                    <div class="dish-description">
+                        Butter-poached Caribbean lobster, coconut beurre blanc, saffron risotto, plantain ash
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artistic Appetizers -->
+            <div class="section">
+                <h2 class="section-title">Artistic Appetizers</h2>
+                <div class="section-accent"></div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Empanada de Cangrejo</span>
+                        <span class="dish-price">24</span>
+                    </div>
+                    <div class="dish-description">
+                        Blue crab, saffron aioli, microgreens, ají reduction art
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Pulpo a la Brasa</span>
+                        <span class="dish-price">26</span>
+                    </div>
+                    <div class="dish-description">
+                        Spanish octopus, causa limeña, ají amarillo foam, crispy tentacle
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Ceviche Trilogy</span>
+                        <span class="dish-price">34</span>
+                    </div>
+                    <div class="dish-description">
+                        Corvina, pulpo, camarón — three preparations with different chili expressions
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Foie Gras con Hojaldras</span>
+                        <span class="dish-price">38</span>
+                    </div>
+                    <div class="dish-description">
+                        Seared foie, Panamanian fried bread, passion fruit gastrique, fleur de sel
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Courses -->
+            <div class="section">
+                <h2 class="section-title">Main Courses</h2>
+                <div class="section-accent"></div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Sancocho Deconstruido</span>
+                        <span class="dish-price">48</span>
+                    </div>
+                    <div class="dish-description">
+                        Sous vide chicken, consommé sphere, heirloom root vegetables, culantro pesto, 24k gold leaf
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Pargo a la Parrilla</span>
+                        <span class="dish-price">54</span>
+                    </div>
+                    <div class="dish-description">
+                        Whole-grilled red snapper, pipián verde, forbidden rice, charred lime, edible orchids
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Costilla Corta</span>
+                        <span class="dish-price">52</span>
+                    </div>
+                    <div class="dish-description">
+                        72-hour short rib, tamarind reduction, purple potato purée, pickled pearl onions, watercress
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Pato Confitado</span>
+                        <span class="dish-price">46</span>
+                    </div>
+                    <div class="dish-description">
+                        Duck leg confit, mole istmeño, sweet plantain terrine, pomegranate, amaranth
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Chuleta de Cerdo</span>
+                        <span class="dish-price">44</span>
+                    </div>
+                    <div class="dish-description">
+                        Berkshire pork chop, guava gastrique, yuca gratin, roasted baby vegetables, pork crackling powder
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasting Menu -->
+            <div class="tasting-menu">
+                <div class="tasting-menu-title">Journey Through the Isthmus</div>
+                <div class="tasting-menu-subtitle">Seven-Course Tasting Menu</div>
+                <div class="tasting-menu-price">$145 per person</div>
+                <div class="tasting-menu-note">Wine pairing available +$85</div>
+            </div>
+
+            <!-- Desserts -->
+            <div class="section">
+                <h2 class="section-title">Artistic Desserts</h2>
+                <div class="section-accent"></div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Deconstructed Tres Leches</span>
+                        <span class="dish-price">18</span>
+                    </div>
+                    <div class="dish-description">
+                        Vanilla cake sphere, three milk gel, rum caramel, meringue shard, edible gold
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Chocolate y Tamarindo</span>
+                        <span class="dish-price">16</span>
+                    </div>
+                    <div class="dish-description">
+                        Dark chocolate cremeux, tamarind sorbet, cacao nib tuile, gold dust
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Cocada Esférica</span>
+                        <span class="dish-price">17</span>
+                    </div>
+                    <div class="dish-description">
+                        Coconut sphere with liquid center, tropical fruit carpaccio, lime air
+                    </div>
+                </div>
+
+                <div class="dish">
+                    <div class="dish-header">
+                        <span class="dish-name">Suspiro Istmeño</span>
+                        <span class="dish-price">15</span>
+                    </div>
+                    <div class="dish-description">
+                        Dulce de leche panna cotta, port wine reduction, edible flowers, Maldon salt
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="beverage-note">
+                Please ask your server about our curated wine list,<br>
+                craft cocktails featuring Panamanian spirits,<br>
+                and selection of digestifs
+            </div>
+
+            <div class="accent-line" style="margin-bottom: 20px;"></div>
+
+            <div class="footer-info">
+                Executive Chef [Name] • General Manager [Name]<br>
+                <br>
+                *Menu items and prices subject to change based on seasonal availability<br>
+                Please inform your server of any dietary restrictions or allergies
+            </div>
+
+            <div class="bridge-icon" style="margin-top: 20px;">
+                <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 20 30 Q 60 10, 100 30" 
+                          fill="none" 
+                          stroke="#C4A962" 
+                          stroke-width="1.5" 
+                          stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
